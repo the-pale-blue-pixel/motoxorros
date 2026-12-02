@@ -10,12 +10,11 @@ header nav .link:hover,.chrome-button:hover,header nav .link[aria-current]{filte
 .gallery-toolbar p,.viewer-help{font:13px/1.6 Arial,sans-serif;color:#a7b39b}
 .chrome-button{font:13px Arial,sans-serif;white-space:nowrap}
 #model-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 22px}
-.model-card{position:relative;min-width:0;border:1px solid #28321d;border-radius:7px;overflow:hidden;background:#000;transition:border-color .25s}
-.model-card:hover,.model-card:focus-within{border-color:#9dff00}
+.model-card{position:relative;min-width:0;border:0;border-radius:0;overflow:hidden;background:#000}
 .model-card model-viewer{width:100%;height:280px;pointer-events:none;background:#000;--progress-bar-color:#9dff00}
 .model-open{position:absolute;inset:0;width:100%;border:0;background:transparent;cursor:pointer;color:transparent;z-index:1}
 .model-open:focus-visible{outline-offset:-4px}
-.model-caption{padding:19px;border-top:1px solid #253019;pointer-events:none}
+.model-caption{padding:19px;text-align:center;pointer-events:none}
 .model-caption h2{font:400 22px/1.2 Sanva,Arial,sans-serif;margin:0 0 9px;overflow-wrap:normal}
 .model-caption p{font:13px/1.5 Arial,sans-serif;margin:0;color:#a5b293}
 .model-status{position:absolute;top:18px;left:18px;font:12px Arial,sans-serif;color:#bdc8b0;pointer-events:none}
@@ -33,7 +32,8 @@ header nav .link:hover,.chrome-button:hover,header nav .link[aria-current]{filte
 header nav .link,.chrome-button{background:#000;border:1px solid #9dff00;box-shadow:none;text-shadow:none}
 header nav .link:hover,.chrome-button:hover,header nav .link[aria-current]{box-shadow:0 0 12px #9dff0028;text-shadow:none;filter:none}
 .chrome-text{color:#dce1e3;background:linear-gradient(180deg,#fff 0%,#c7cdd0 25%,#fff 43%,#697176 49%,#a5afb6 57%,#fff 78%,#939ca2 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}
-#cartografias{padding-top:90px}
+#cartografias{padding-top:20px}
+#cartografias > .about-back{position:relative;top:auto;left:auto;margin-bottom:24px}
 #large-model{height:calc(100% - 75px)}
 #spark{display:none}
 @media(pointer:fine){

@@ -17,8 +17,7 @@ function updateMotion(){
   toggle.setAttribute('aria-label', paused ? 'Reanudar giro' : 'Pausar giro');
   toggle.title = paused ? 'Reanudar giro' : 'Pausar giro';
   gallery.querySelectorAll('model-viewer').forEach(viewer => {
-    const card=viewer.closest('.model-card');
-    viewer.autoRotate = !paused && !document.hidden && !dialog.open && location.hash==='#cartografias' && !card.matches(':hover,:focus-within') && card.dataset.touched!=='true';
+    viewer.toggleAttribute('auto-rotate', !paused && !document.hidden && !dialog.open && location.hash==='#cartografias');
   });
 }
 for(const [file,title,place,year] of pieces){
@@ -28,8 +27,6 @@ for(const [file,title,place,year] of pieces){
   const status=card.querySelector('.model-status');
   viewer.addEventListener('load',()=>{status.textContent='';updateMotion();});
   viewer.addEventListener('error',()=>{status.textContent='No se pudo cargar. Abre la pieza para reintentar.';});
-  for(const event of ['pointerenter','pointerleave','focusin','focusout'])card.addEventListener(event,()=>requestAnimationFrame(updateMotion));
-  card.addEventListener('pointerdown',()=>{card.dataset.touched='true';updateMotion();});
   card.querySelector('button').addEventListener('click',event=>{
     opener=event.currentTarget;
     document.querySelector('#model-title').textContent=`${title} / ${place} / ${year}`;
@@ -45,12 +42,13 @@ large.addEventListener('error',()=>{document.querySelector('#viewer-status').tex
 document.querySelector('#close-model').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}});
 dialog.addEventListener('close',()=>{document.body.style.overflow='';opener?.focus();updateMotion();});
-toggle.addEventListener('click', () => { paused = !paused; if (!paused) gallery.querySelectorAll('.model-card').forEach(card => delete card.dataset.touched); updateMotion(); });
+toggle.addEventListener('click', () => { paused = !paused; updateMotion(); });
 motion.addEventListener('change',()=>{paused=motion.matches;updateMotion();});
-function activate(){if(location.hash==='#cartografias')gallery.querySelectorAll('model-viewer').forEach(v=>{if(!v.hasAttribute('src'))v.src=v.dataset.src;});updateMotion();}
+function activate(){if(location.hash==='#cartografias')gallery.querySelectorAll('model-viewer').forEach(v=>{if(!v.hasAttribute('src'))v.setAttribute('src',v.dataset.src);});updateMotion();}
 addEventListener('hashchange',()=>{if(dialog.open)dialog.close();activate();});
 document.addEventListener('visibilitychange',updateMotion);
 activate();
+customElements.whenDefined('model-viewer').then(activate);
 
 // Native SVG cursors also remain visible inside the modal and 3D canvas.
 const cursorMedia = matchMedia('(pointer:fine)');
